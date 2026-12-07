@@ -88,14 +88,14 @@ export default function ProjectModal({ project, onClose }) {
               {project.screenshots.length > 0 && (
                 <>
                   <h4 className="mb-3 mt-7 text-sm font-medium text-muted">Screenshots <span className="font-normal text-zinc-500">(click to enlarge)</span></h4>
-                  <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <ul className={`grid gap-3 ${project.screenshotLayout === 'portrait' ? 'grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'}`}>
                     {project.screenshots.map((src, i) => (
                       <li key={src} className="overflow-hidden rounded-xl border border-line bg-white/[0.03]">
                         <button
                           type="button"
                           onClick={() => setLightbox(src)}
                           aria-label={`View ${project.title} screenshot ${i + 1} full size`}
-                          className="group block aspect-[16/10] w-full cursor-zoom-in overflow-hidden"
+                          className={`group block w-full cursor-zoom-in overflow-hidden ${project.screenshotLayout === 'portrait' ? 'aspect-[9/19]' : 'aspect-[16/10]'}`}
                         >
                           <img
                             src={src}

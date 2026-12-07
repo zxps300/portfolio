@@ -15,10 +15,30 @@ export function StatusBadge({ status }) {
 export function Thumb({ project, className = '' }) {
   const Icon = project.icon
   const h = project.hue
+  const showPhoneShowcase = !project.image && project.screenshotLayout === 'portrait' && project.screenshots?.length > 0
   return (
     <div className={`relative w-full overflow-hidden ${className}`}>
       {project.image ? (
         <img src={project.image} alt={`${project.title} cover`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+      ) : showPhoneShowcase ? (
+        <div
+          className="relative flex h-full w-full items-center justify-center gap-3 px-6 py-4"
+          style={{
+            background: `radial-gradient(circle at 25% 20%, hsla(${h},85%,62%,0.32), transparent 55%), radial-gradient(circle at 80% 90%, hsla(${h + 45},85%,58%,0.25), transparent 55%), #111115`,
+          }}
+        >
+          <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.06)_1px,transparent_1px)] [background-size:28px_28px]" />
+          {project.screenshots.slice(0, 3).map((src, i) => (
+            <div
+              key={src}
+              className={`relative h-[88%] aspect-[9/19] overflow-hidden rounded-xl border border-white/15 bg-black shadow-2xl ${
+                i === 1 ? 'z-10 scale-105' : 'opacity-90'
+              }`}
+            >
+              <img src={src} alt={`${project.title} screen ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+            </div>
+          ))}
+        </div>
       ) : (
         <div
           className="relative flex h-full w-full flex-col justify-between p-5"

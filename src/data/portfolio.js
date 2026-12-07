@@ -209,12 +209,22 @@ export const projects = [
       'SoulLink explores how Bible reading and conversational features can come together in a single, engaging mobile experience.',
     problem:
       'Scripture reading apps are often one-directional. SoulLink explores a more interactive, conversational way to engage with faith content.',
-    features: ['Bible reading', 'Conversational features', 'Faith-based engagement'],
+    features: [
+      'Bible reader with verse search & audio',
+      'Conversational biblical guides (Abraham, Moses, Joshua)',
+      'Favorites & personal verse notes',
+      'User authentication & account management',
+    ],
     tech: ['Java', 'Android Studio', 'Firebase'], // CONFIRM stack
     github: null,
     demo: null,
     image: null,
-    screenshots: [],
+    screenshotLayout: 'portrait',
+    screenshots: [
+      '/projects/soullink-bible.jpg',
+      '/projects/soullink-chat.jpg',
+      '/projects/soullink-login.png',
+    ],
     hue: 290,
     icon: Sparkles,
   },
