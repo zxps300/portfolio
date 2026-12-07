@@ -1,4 +1,4 @@
-﻿import { Mail, Phone } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 import { socials } from '../../data/portfolio'
 import { GithubIcon, LinkedinIcon, FacebookIcon } from './BrandIcons'
 
