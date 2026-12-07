@@ -1,15 +1,15 @@
-import { Mail } from 'lucide-react'
+﻿import { Mail, Phone } from 'lucide-react'
 import { socials } from '../../data/portfolio'
 import { GithubIcon, LinkedinIcon, FacebookIcon } from './BrandIcons'
 
-const icons = { github: GithubIcon, linkedin: LinkedinIcon, facebook: FacebookIcon, email: Mail }
+const icons = { github: GithubIcon, linkedin: LinkedinIcon, facebook: FacebookIcon, email: Mail, phone: Phone }
 
 export default function SocialLinks({ className = '' }) {
   return (
     <ul className={`flex items-center gap-3 ${className}`}>
       {socials.map(({ id, label, href }) => {
         const Icon = icons[id]
-        const external = !href.startsWith('mailto:')
+        const external = href.startsWith('http')
         return (
           <li key={id}>
             <a

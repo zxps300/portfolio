@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AlertCircle, CheckCircle2, Info, Loader2, Mail, Send } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Info, Loader2, Mail, Phone, Send } from 'lucide-react'
 import { contact, socials } from '../data/portfolio'
 import Reveal from './ui/Reveal'
 import { GithubIcon, LinkedinIcon, FacebookIcon } from './ui/BrandIcons'
@@ -20,7 +20,8 @@ const links = [
   { id: 'email', label: contact.email, Icon: Mail, href: `mailto:${contact.email}` },
   ...socials.filter((s) => s.id !== 'email').map((s) => ({
     ...s,
-    Icon: { github: GithubIcon, linkedin: LinkedinIcon, facebook: FacebookIcon }[s.id],
+    label: s.id === 'phone' ? contact.phone : s.label,
+    Icon: { github: GithubIcon, linkedin: LinkedinIcon, facebook: FacebookIcon, phone: Phone }[s.id],
   })),
 ]
 
@@ -121,7 +122,7 @@ export default function Contact() {
                 <li key={id}>
                   <a
                     href={href}
-                    {...(id !== 'email' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    {...(id !== 'email' && id !== 'phone' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="group card flex items-center gap-4 p-4 hover:bg-surface"
                   >
                     <span className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-white/[0.04] text-muted transition-colors group-hover:text-accent">
