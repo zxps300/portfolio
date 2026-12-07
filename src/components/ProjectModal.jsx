@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { GithubIcon } from './ui/BrandIcons'
@@ -31,11 +32,11 @@ export default function ProjectModal({ project, onClose }) {
     }
   }, [project, onClose])
 
-  return (
+  const modal = (
     <AnimatePresence>
       {project && (
         <motion.div
-          className="fixed inset-0 z-[60] grid place-items-center p-4"
+          className="fixed inset-0 z-[80] grid place-items-center p-4"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         >
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
@@ -112,4 +113,6 @@ export default function ProjectModal({ project, onClose }) {
       )}
     </AnimatePresence>
   )
+
+  return typeof document !== 'undefined' ? createPortal(modal, document.body) : null
 }

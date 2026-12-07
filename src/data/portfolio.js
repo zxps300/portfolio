@@ -263,13 +263,19 @@ export const projects = [
     type: 'Web Application',
     status: 'Completed', // CONFIRM
     description:
-      'A web-based fund tracker published online with GitHub Pages. (Repository name: financial-stats.)',
+      'A web-based fund tracker for monitoring BTC Youth ministry funds—income, expenses, event budgets, member contributions, and reports with Supabase cloud sync.',
     overview:
-      'A lightweight web app for tracking a youth fund, built with plain JavaScript, HTML and CSS and deployed on GitHub Pages.',
+      'A PIN-protected web app and PWA for managing ministry finances: monthly sheets, transaction ledgers, event budgets, member contributions, and Excel import/export, backed by Supabase.',
     problem:
-      'Keeping fund records and statistics in one clear, shareable page.', // CONFIRM: edit to match the real purpose
-    features: ['Fund tracking and statistics', 'Live public deployment'], // CONFIRM and add real features
-    tech: ['JavaScript', 'HTML', 'CSS'],
+      'Tracking organization funds across spreadsheets makes it hard to keep income, expenses, event budgets, and member contributions up to date. This app centralizes them in one dashboard.',
+    features: [
+      'Monthly sheets & dashboard summary',
+      'Income & expense transaction ledger',
+      'Event budgets & member contributions',
+      'Excel import/export & printable reports',
+      'Supabase cloud sync & PIN-protected access',
+    ],
+    tech: ['JavaScript', 'HTML', 'CSS', 'Supabase'],
     github: 'https://github.com/zxps300/financial-stats',
     demo: 'https://zxps300.github.io/financial-stats/',
     image: null,
