@@ -30,6 +30,7 @@ export const profile = {
 
 export const contact = {
   email: 'sugueb5@gmail.com',
+  phone: '+639562000819',
 }
 
 export const socials = [
@@ -38,6 +39,7 @@ export const socials = [
   // { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-name' },
   // { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/your.profile' },
   { id: 'email', label: 'Email', href: `mailto:${contact.email}` },
+  { id: 'phone', label: 'Phone', href: `tel:${contact.phone}` }
 ]
 
 export const navLinks = [
