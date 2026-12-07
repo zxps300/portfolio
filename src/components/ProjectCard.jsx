@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import { GithubIcon } from './ui/BrandIcons'
 
 /* Thumbnail: real image if project.image is set, else a generated, clearly-marked placeholder. */
@@ -21,18 +21,40 @@ export function Thumb({ project, className = '' }) {
         <img src={project.image} alt={`${project.title} cover`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       ) : (
         <div
-          className="relative grid h-full w-full place-items-center"
+          className="relative flex h-full w-full flex-col justify-between p-5"
           style={{
-            background: `radial-gradient(circle at 25% 20%, hsla(${h},90%,65%,0.35), transparent 55%), radial-gradient(circle at 85% 90%, hsla(${h + 50},90%,60%,0.3), transparent 55%), #121216`,
+            background: `radial-gradient(circle at 20% 15%, hsla(${h},85%,62%,0.30), transparent 55%), radial-gradient(circle at 85% 90%, hsla(${h + 45},85%,58%,0.25), transparent 55%), #111115`,
           }}
         >
-          <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.06)_1px,transparent_1px)] [background-size:28px_28px]" />
-          <div className="relative grid h-16 w-16 place-items-center rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur">
-            <Icon className="h-8 w-8 text-white/80" strokeWidth={1.4} />
+          <div className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(255,255,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.06)_1px,transparent_1px)] [background-size:28px_28px]" />
+          <div className="relative flex items-center justify-between">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-2 w-2 rounded-full bg-white/25" />
+              <span className="h-2 w-2 rounded-full bg-white/25" />
+              <span className="h-2 w-2 rounded-full bg-white/25" />
+            </div>
+            <span className="rounded-full border border-white/10 bg-black/35 px-2.5 py-0.5 font-mono text-[10px] text-zinc-300 backdrop-blur">
+              {project.type}
+            </span>
           </div>
-          <span className="absolute bottom-3 left-3 rounded-full border border-line bg-black/40 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted backdrop-blur">
-            Placeholder thumbnail
-          </span>
+          <div className="relative my-auto flex items-center gap-4 py-2">
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-white/15 bg-white/[0.07] shadow-lg backdrop-blur">
+              <Icon className="h-7 w-7 text-white/90" strokeWidth={1.5} />
+            </div>
+            <div className="min-w-0">
+              <p className="truncate font-semibold tracking-tight text-white/95">{project.title}</p>
+              <p className="mt-1 truncate font-mono text-[11px] text-zinc-400">
+                {project.tech.slice(0, 3).join(' · ')}
+              </p>
+            </div>
+          </div>
+          <div className="relative flex flex-wrap gap-1.5">
+            {project.features.slice(0, 2).map((f) => (
+              <span key={f} className="rounded-md border border-white/10 bg-black/30 px-2 py-0.5 text-[10px] text-zinc-300 backdrop-blur">
+                {f}
+              </span>
+            ))}
+          </div>
         </div>
       )}
     </div>
@@ -82,6 +104,11 @@ export default function ProjectCard({ project, onOpen }) {
           <button type="button" onClick={() => onOpen(project)} className="btn btn-primary !px-5 !py-2.5" aria-label={`View project: ${project.title}`}>
             View Project <ArrowUpRight className="h-4 w-4" />
           </button>
+          {project.demo && (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !px-5 !py-2.5" aria-label={`Live demo of ${project.title}`}>
+              <ExternalLink className="h-4 w-4" /> Live Demo
+            </a>
+          )}
           {project.github && (
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !px-5 !py-2.5" aria-label={`${project.title} on GitHub`}>
               <GithubIcon className="h-4 w-4" /> GitHub

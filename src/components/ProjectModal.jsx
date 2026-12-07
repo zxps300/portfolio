@@ -4,7 +4,6 @@ import { X } from 'lucide-react'
 import { GithubIcon } from './ui/BrandIcons'
 import { ExternalLink } from 'lucide-react'
 import { Thumb, StatusBadge } from './ProjectCard'
-import { Image as ImageIcon } from 'lucide-react'
 
 export default function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null)
@@ -81,23 +80,18 @@ export default function ProjectModal({ project, onClose }) {
                 ))}
               </ul>
 
-              <h4 className="mb-3 mt-7 text-sm font-medium text-muted">Screenshots</h4>
-              <ul className="grid grid-cols-3 gap-3">
-                {(project.screenshots.length ? project.screenshots : [null, null, null]).map((src, i) => (
-                  <li key={i} className="aspect-[9/14] overflow-hidden rounded-xl border border-line bg-white/[0.03]">
-                    {src ? (
-                      <img src={src} alt={`${project.title} screenshot ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                    ) : (
-                      <div className="grid h-full w-full place-items-center p-2 text-center text-muted">
-                        <div>
-                          <ImageIcon className="mx-auto mb-2 h-5 w-5" strokeWidth={1.4} />
-                          <span className="font-mono text-[9px] uppercase tracking-widest">Screenshot placeholder</span>
-                        </div>
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              {project.screenshots.length > 0 && (
+                <>
+                  <h4 className="mb-3 mt-7 text-sm font-medium text-muted">Screenshots</h4>
+                  <ul className="grid grid-cols-3 gap-3">
+                    {project.screenshots.map((src, i) => (
+                      <li key={i} className="aspect-[9/14] overflow-hidden rounded-xl border border-line bg-white/[0.03]">
+                        <img src={src} alt={`${project.title} screenshot ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {project.demo && (
