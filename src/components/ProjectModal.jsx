@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
@@ -8,14 +8,18 @@ import { Thumb, StatusBadge } from './ProjectCard'
 
 export default function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null)
+  const [lightbox, setLightbox] = useState(null)
 
   useEffect(() => {
-    if (!project) return
+    if (!project) { setLightbox(null); return }
     const prev = document.activeElement
     document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        if (lightbox) setLightbox(null)
+        else onClose()
+      }
       if (e.key === 'Tab') { // simple focus trap
         const f = document.querySelectorAll('[data-modal] a, [data-modal] button')
         if (!f.length) return
@@ -30,7 +34,7 @@ export default function ProjectModal({ project, onClose }) {
       window.removeEventListener('keydown', onKey)
       prev?.focus?.()
     }
-  }, [project, onClose])
+  }, [project, onClose, lightbox])
 
   const modal = (
     <AnimatePresence>
@@ -83,11 +87,24 @@ export default function ProjectModal({ project, onClose }) {
 
               {project.screenshots.length > 0 && (
                 <>
-                  <h4 className="mb-3 mt-7 text-sm font-medium text-muted">Screenshots</h4>
-                  <ul className="grid grid-cols-3 gap-3">
+                  <h4 className="mb-3 mt-7 text-sm font-medium text-muted">Screenshots <span className="font-normal text-zinc-500">(click to enlarge)</span></h4>
+                  <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {project.screenshots.map((src, i) => (
-                      <li key={i} className="aspect-[9/14] overflow-hidden rounded-xl border border-line bg-white/[0.03]">
-                        <img src={src} alt={`${project.title} screenshot ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                      <li key={src} className="overflow-hidden rounded-xl border border-line bg-white/[0.03]">
+                        <button
+                          type="button"
+                          onClick={() => setLightbox(src)}
+                          aria-label={`View ${project.title} screenshot ${i + 1} full size`}
+                          className="group block aspect-[16/10] w-full cursor-zoom-in overflow-hidden"
+                        >
+                          <img
+                            src={src}
+                            alt={`${project.title} screenshot ${i + 1}`}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                          />
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -109,6 +126,27 @@ export default function ProjectModal({ project, onClose }) {
               </div>
             </div>
           </motion.div>
+          {lightbox && (
+            <div
+              className="fixed inset-0 z-[90] grid place-items-center bg-black/90 p-4 backdrop-blur-sm"
+              onClick={() => setLightbox(null)}
+            >
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                aria-label="Close enlarged screenshot"
+                className="absolute right-4 top-4 grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/60 text-white hover:bg-black/80"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <img
+                src={lightbox}
+                alt={`${project.title} full screenshot`}
+                className="max-h-[90vh] max-w-[94vw] rounded-2xl border border-white/15 object-contain shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+              />
+            </div>
+          )}
         </motion.div>
       )}
     </AnimatePresence>
