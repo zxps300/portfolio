@@ -174,31 +174,6 @@ export const projects = [
     icon: LayoutDashboard,
   },
   {
-    id: 'drrer',
-    title: 'Disaster Risk Reduction and Emergency Response (DRRER)',
-    type: 'Mobile Application',
-    status: 'Prototype', // CONFIRM
-    description:
-      'A mobile application designed to support disaster-prone communities through emergency alerts, preparedness guides, safety information, and an AI-powered assistance concept.',
-    overview:
-      'DRRER is a mobile app that puts alerts, preparedness guidance and safety information in the hands of people in disaster-prone areas.',
-    problem:
-      'Communities exposed to disasters need timely alerts and clear preparedness information they can reach quickly from their phones.',
-    features: [
-      'Emergency alerts',
-      'Preparedness guides',
-      'Safety information',
-      'AI-powered assistance (concept)',
-    ],
-    tech: ['Java', 'Android Studio', 'Firebase'], // CONFIRM stack
-    github: null, // PLACEHOLDER
-    demo: null,
-    image: null,
-    screenshots: [],
-    hue: 265,
-    icon: Smartphone,
-  },
-  {
     id: 'soullink',
     title: 'SoulLink – Bible and Conversational Application',
     type: 'Android App',
@@ -227,26 +202,6 @@ export const projects = [
     ],
     hue: 290,
     icon: Sparkles,
-  },
-  {
-    id: 'classconnect',
-    title: 'ClassConnect – Collaborative Learning Platform',
-    type: 'Web Platform',
-    status: 'Concept', // CONFIRM
-    description:
-      'An educational platform concept where students can share notes, access reviewers, and participate in collaborative question-and-answer discussions.',
-    overview:
-      'ClassConnect is a collaborative learning platform where learners share notes, find reviewers, and help each other through Q&A discussions.',
-    problem:
-      'Study materials and answers are scattered across chats and files. ClassConnect gathers them in one collaborative space.',
-    features: ['Shared notes', 'Reviewer access', 'Collaborative Q&A discussions'],
-    tech: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'CSS'], // CONFIRM stack
-    github: null,
-    demo: null,
-    image: null,
-    screenshots: [],
-    hue: 200,
-    icon: Users,
   },
   {
     id: 'dailytrack',
